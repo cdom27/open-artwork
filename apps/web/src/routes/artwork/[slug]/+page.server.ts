@@ -6,7 +6,9 @@ import type { ArtworkDetails } from '$lib/types/artwork';
 
 const apiBaseUrl = env.API_BASE_URL ?? 'http://localhost:8080';
 
-export const load: PageServerLoad = async ({ fetch, params }) => {
+export const load: PageServerLoad = async ({ fetch, params, setHeaders }) => {
+	setHeaders({ 'Cache-Control': 'public, max-age=0, s-maxage=86400' });
+
 	const slug = encodeURIComponent(params.slug);
 	const [response, relatedResponse] = await Promise.all([
 		fetch(new URL(`/v0/api/artworks/${slug}`, apiBaseUrl)),

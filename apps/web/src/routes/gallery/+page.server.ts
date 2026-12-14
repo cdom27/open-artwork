@@ -6,7 +6,9 @@ import type { PreviewPage } from '$lib/types/preview';
 
 const apiBaseUrl = env.API_BASE_URL ?? 'http://localhost:8080';
 
-export const load: PageServerLoad = async ({ fetch, url }) => {
+export const load: PageServerLoad = async ({ fetch, url, setHeaders }) => {
+	setHeaders({ 'Cache-Control': 'public, max-age=0, s-maxage=86400' });
+
 	const apiUrl = new URL('/v0/api/artworks', apiBaseUrl);
 	apiUrl.search = url.search;
 

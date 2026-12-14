@@ -100,6 +100,7 @@ func RouteV1(r *gin.Engine) {
 	v1 := r.Group("v0/api")
 
 	artworkV1 := v1.Group("artworks")
+	artworkV1.Use(cachePublicGETs())
 	{
 		artworkV1.GET("", artworkPreviews)
 		artworkV1.GET(":slug/related", relatedArtworks)

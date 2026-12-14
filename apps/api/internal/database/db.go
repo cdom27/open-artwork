@@ -17,7 +17,8 @@ func InitDB() {
 		DSN:                  dsn,
 		PreferSimpleProtocol: true,
 	}), &gorm.Config{
-		PrepareStmt: false,
+		PrepareStmt:          false,
+		DisableAutomaticPing: true,
 	})
 
 	if err != nil {
